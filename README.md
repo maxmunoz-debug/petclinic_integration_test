@@ -6,3 +6,5 @@
 ### 2.  Integration Test  --> Tag v2.0.0
 mvn clean test -Dspring.profiles.active=h2
 Integracion continua verificada con Jenkins y GitHub WebHook.
+
+Ejecucion automatica del pipeline desde WebHook en GitHub.
