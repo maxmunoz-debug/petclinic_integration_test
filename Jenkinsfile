@@ -5,36 +5,53 @@ pipeline {
     tools {
         maven 'Maven'
         jdk 'Java'
-        // git 'Git'
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo '📥 Getting code...'
+                echo 'Getting code...'
                 checkout scm
             }
         }
 
         stage('Build') {
             steps {
-                echo '🔨 Building...'
-                sh 'mvn clean compile'
+                echo 'Building...'
+                script {
+                    if (isUnix()) {
+                        sh 'mvn clean compile'
+                    } else {
+                        bat 'mvn clean compile'
+                    }
+                }
             }
         }
 
         stage('Test') {
             steps {
-                echo '🧪 Testing...'
-                sh 'mvn test'
+                echo 'Testing...'
+                script {
+                    if (isUnix()) {
+                        sh 'mvn test'
+                    } else {
+                        bat 'mvn test'
+                    }
+                }
             }
         }
 
         stage('Package') {
             steps {
-                echo '📦 Creating JAR...'
-                sh 'mvn package -DskipTests'
+                echo 'Creating JAR...'
+                script {
+                    if (isUnix()) {
+                        sh 'mvn package -DskipTests'
+                    } else {
+                        bat 'mvn package -DskipTests'
+                    }
+                }
             }
         }
     }
